@@ -1,0 +1,18 @@
+# Maven build output
+target/
+
+# local SQLite database created on first run
+*.db
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# helper output
+cp.txt
+screenshots/
