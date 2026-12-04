@@ -1,0 +1,152 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 130
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+hide empty members
+left to right direction
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4D2B
+  ArrowColor #1B4D2B
+  HeaderBackgroundColor #E6F2E3
+}
+skinparam package {
+  BackgroundColor #F7FBF6
+  BorderColor #8DB58A
+}
+title FreshMart Grocery Delivery System - class diagram overview (all classes, E314115 prefix)
+
+package model {
+  abstract class E314115_Person
+  class E314115_Customer
+  class E314115_Administrator
+  class E314115_Product
+  enum E314115_Category
+  enum E314115_StockStatus
+  class E314115_Order
+  class E314115_OrderLine
+  enum E314115_OrderStatus
+  enum E314115_DeliveryTimeSlot
+  class E314115_Invoice
+  class E314115_Notification
+  class E314115_EmailMessage
+}
+
+package builder {
+  class E314115_OrderBuilder <<Builder>>
+}
+
+package state {
+  interface E314115_OrderState <<State>>
+  abstract class E314115_AbstractOrderState
+  class E314115_PlacedState
+  class E314115_PackedState
+  class E314115_OutForDeliveryState
+  class E314115_DeliveredState
+  class E314115_CancelledState
+}
+
+package observer {
+  interface E314115_OrderSubject <<Subject>>
+  interface E314115_OrderObserver <<Observer>>
+  class E314115_CustomerNotificationObserver
+  class E314115_EmailNotificationObserver
+  class E314115_StatusMessageWriter
+}
+
+package strategy {
+  interface E314115_PricingStrategy <<Strategy>>
+  abstract class E314115_CategoryPricingStrategy
+  class E314115_VegetablesPricingStrategy
+  class E314115_FruitsPricingStrategy
+  class E314115_DairyPricingStrategy
+  class E314115_HouseholdEssentialsPricingStrategy
+  class E314115_PricingStrategyRegistry
+}
+
+package decorator {
+  interface E314115_Bill <<Component>>
+  class E314115_ProductTotalBill
+  abstract class E314115_BillDecorator <<Decorator>>
+  class E314115_DiscountDecorator
+  class E314115_DeliveryFeeDecorator
+  class E314115_TaxDecorator
+  class E314115_BillLine
+  enum E314115_BillStep
+}
+
+package service {
+  class E314115_AppContext
+  class E314115_ProductService
+  class E314115_CustomerService
+  class E314115_OrderService
+  class E314115_BillingService
+  class E314115_AuthenticationService
+  class E314115_EmailOutbox
+}
+
+package repository {
+  interface E314115_Repository
+  class E314115_DatabaseManager <<Singleton>>
+  class E314115_ProductRepository
+  class E314115_CustomerRepository
+  class E314115_AdministratorRepository
+  class E314115_OrderRepository
+  class E314115_NotificationRepository
+}
+
+E314115_Person <|-- E314115_Customer
+E314115_Person <|-- E314115_Administrator
+E314115_Order "0..*" --> "1" E314115_Customer
+E314115_Order *-- "1..*" E314115_OrderLine
+E314115_Product --> E314115_Category
+E314115_Product --> E314115_StockStatus
+E314115_Invoice --> E314115_Order
+E314115_Invoice --> E314115_Bill
+
+E314115_OrderBuilder ..> E314115_Order : creates
+E314115_OrderBuilder --> E314115_Product
+E314115_OrderBuilder --> E314115_PricingStrategyRegistry
+
+E314115_Order o--> "1" E314115_OrderState
+E314115_OrderState <|.. E314115_AbstractOrderState
+E314115_AbstractOrderState <|-- E314115_PlacedState
+E314115_AbstractOrderState <|-- E314115_PackedState
+E314115_AbstractOrderState <|-- E314115_OutForDeliveryState
+E314115_AbstractOrderState <|-- E314115_DeliveredState
+E314115_AbstractOrderState <|-- E314115_CancelledState
+
+E314115_OrderSubject <|.. E314115_Order
+E314115_Order o--> "0..*" E314115_OrderObserver
+E314115_OrderObserver <|.. E314115_CustomerNotificationObserver
+E314115_OrderObserver <|.. E314115_EmailNotificationObserver
+
+E314115_PricingStrategy <|.. E314115_CategoryPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_VegetablesPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_FruitsPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_DairyPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_HouseholdEssentialsPricingStrategy
+E314115_PricingStrategyRegistry o--> "1..*" E314115_PricingStrategy
+
+E314115_Bill <|.. E314115_ProductTotalBill
+E314115_Bill <|.. E314115_BillDecorator
+E314115_BillDecorator o--> "1" E314115_Bill : wraps
+E314115_BillDecorator <|-- E314115_DiscountDecorator
+E314115_BillDecorator <|-- E314115_DeliveryFeeDecorator
+E314115_BillDecorator <|-- E314115_TaxDecorator
+E314115_BillDecorator --> E314115_PricingStrategyRegistry
+
+E314115_AppContext *-- E314115_OrderService
+E314115_AppContext *-- E314115_ProductService
+E314115_AppContext *-- E314115_CustomerService
+E314115_AppContext *-- E314115_BillingService
+E314115_OrderService --> E314115_OrderRepository
+E314115_BillingService ..> E314115_BillDecorator : layers
+E314115_CustomerNotificationObserver --> E314115_NotificationRepository
+E314115_EmailNotificationObserver --> E314115_EmailOutbox
+E314115_Repository <|.. E314115_OrderRepository
+E314115_OrderRepository --> E314115_DatabaseManager
+@enduml

@@ -1,0 +1,138 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4D2B
+  ArrowColor #1B4D2B
+  HeaderBackgroundColor #E6F2E3
+}
+title FreshMart - Strategy and Decorator patterns (pricing and billing)
+
+package "strategy (Strategy pattern)" #F5FAF4 {
+  interface E314115_PricingStrategy <<Strategy>> {
+    + getCategory() : E314115_Category
+    + getDeliveryFee() : BigDecimal
+    + getMinimumOrderValue() : BigDecimal
+    + getDiscountRate() : BigDecimal
+    + getTaxRate() : BigDecimal
+    + calculateDiscount(subtotal : BigDecimal) : BigDecimal
+    + calculateTax(taxable : BigDecimal) : BigDecimal
+  }
+  abstract class E314115_CategoryPricingStrategy {
+    - category : E314115_Category
+    - deliveryFee : BigDecimal
+    - minimumOrderValue : BigDecimal
+    - discountRate : BigDecimal
+    - taxRate : BigDecimal
+    # E314115_CategoryPricingStrategy(category, fee, minimum, discount, tax : String)
+  }
+  class E314115_VegetablesPricingStrategy <<ConcreteStrategy>> {
+    300 | 2,000 | 5% | 5%
+  }
+  class E314115_FruitsPricingStrategy <<ConcreteStrategy>> {
+    350 | 2,500 | 5% | 5%
+  }
+  class E314115_DairyPricingStrategy <<ConcreteStrategy>> {
+    400 | 3,000 | 8% | 8%
+  }
+  class E314115_HouseholdEssentialsPricingStrategy <<ConcreteStrategy>> {
+    500 | 4,000 | 10% | 10%
+  }
+  class E314115_PricingStrategyRegistry {
+    - strategies : EnumMap<E314115_Category, E314115_PricingStrategy>
+    + {static} createDefault() : E314115_PricingStrategyRegistry
+    + register(s : E314115_PricingStrategy) : void
+    + strategyFor(c : E314115_Category) : E314115_PricingStrategy
+    + getAll() : Collection<E314115_PricingStrategy>
+    + minimumOrderValueFor(c : Set<E314115_Category>) : BigDecimal
+  }
+}
+
+package "decorator (Decorator pattern)" #F5FAF4 {
+  interface E314115_Bill <<Component>> {
+    + getOrder() : E314115_Order
+    + getAmount() : BigDecimal
+    + getLines() : List<E314115_BillLine>
+    + getDiscountFor(c : E314115_Category) : BigDecimal
+  }
+  class E314115_ProductTotalBill <<ConcreteComponent>> {
+    - order : E314115_Order
+    + getAmount() : BigDecimal
+    + getLines() : List<E314115_BillLine>
+  }
+  abstract class E314115_BillDecorator <<Decorator>> {
+    # wrappedBill : E314115_Bill
+    # pricingStrategies : E314115_PricingStrategyRegistry
+    - cachedAdjustment : BigDecimal
+    # {abstract} calculateAdjustment() : BigDecimal
+    # {abstract} getStep() : E314115_BillStep
+    # {abstract} getDescription() : String
+    # {abstract} getDetails() : List<String>
+    # getAdjustment() : BigDecimal
+    + getAmount() : BigDecimal
+    + getLines() : List<E314115_BillLine>
+  }
+  class E314115_DiscountDecorator <<ConcreteDecorator>> {
+    + {static} DISCOUNT_THRESHOLD : BigDecimal = 10000.00
+    - discountsByCategory : Map<E314115_Category, BigDecimal>
+    + isEligible() : boolean
+    + getDiscountFor(c : E314115_Category) : BigDecimal
+  }
+  class E314115_DeliveryFeeDecorator <<ConcreteDecorator>> {
+    - chargedCategory : E314115_Category
+  }
+  class E314115_TaxDecorator <<ConcreteDecorator>> {
+    - taxByCategory : Map<E314115_Category, BigDecimal>
+    - taxableByCategory : Map<E314115_Category, BigDecimal>
+  }
+  class E314115_BillLine <<record>> {
+    + step : E314115_BillStep
+    + description : String
+    + amount : BigDecimal
+    + runningTotal : BigDecimal
+    + details : List<String>
+  }
+  enum E314115_BillStep {
+    PRODUCT_TOTAL
+    DISCOUNT
+    DELIVERY_FEE
+    TAX
+  }
+}
+
+class E314115_BillingService {
+  - pricingStrategies : E314115_PricingStrategyRegistry
+  - clock : Clock
+  + createBill(order : E314115_Order) : E314115_Bill
+  + previewBill(b : E314115_OrderBuilder) : E314115_Bill
+  + createInvoice(order : E314115_Order) : E314115_Invoice
+}
+
+E314115_PricingStrategy <|.. E314115_CategoryPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_VegetablesPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_FruitsPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_DairyPricingStrategy
+E314115_CategoryPricingStrategy <|-- E314115_HouseholdEssentialsPricingStrategy
+E314115_PricingStrategyRegistry o--> "1..*" E314115_PricingStrategy : by category
+
+E314115_Bill <|.. E314115_ProductTotalBill
+E314115_Bill <|.. E314115_BillDecorator
+E314115_BillDecorator o--> "1" E314115_Bill : wraps
+E314115_BillDecorator <|-- E314115_DiscountDecorator
+E314115_BillDecorator <|-- E314115_DeliveryFeeDecorator
+E314115_BillDecorator <|-- E314115_TaxDecorator
+E314115_BillDecorator --> "1" E314115_PricingStrategyRegistry : rates from
+E314115_Bill ..> E314115_BillLine : produces
+E314115_BillLine --> E314115_BillStep
+
+E314115_BillingService ..> E314115_ProductTotalBill : <<creates>>
+E314115_BillingService ..> E314115_DiscountDecorator : <<creates>>
+E314115_BillingService ..> E314115_DeliveryFeeDecorator : <<creates>>
+E314115_BillingService ..> E314115_TaxDecorator : <<creates>>
+E314115_BillingService --> "1" E314115_PricingStrategyRegistry
+@enduml
