@@ -1,0 +1,264 @@
+/* FreshMart visual style: deep green header, fresh green accent, white cards on a light page. */
+
+.root {
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f3f6f2;
+    -fm-dark: #1b4d2b;
+    -fm-green: #2e7d32;
+    -fm-orange: #e65100;
+    -fm-red: #b3261e;
+}
+
+.app-header {
+    -fx-background-color: -fm-dark;
+    -fx-padding: 10 20 10 20;
+    -fx-spacing: 12;
+}
+
+.logo {
+    -fx-background-color: #8bc34a;
+    -fx-text-fill: -fm-dark;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 6 8 6 8;
+    -fx-background-radius: 6;
+}
+
+.brand {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle {
+    -fx-text-fill: #c8e6c9;
+    -fx-font-size: 12px;
+}
+
+.user-caption {
+    -fx-text-fill: white;
+}
+
+.page {
+    -fx-padding: 16;
+    -fx-spacing: 12;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #dbe4d8;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+    -fx-spacing: 9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.06), 8, 0, 0, 2);
+}
+
+.page-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-dark;
+}
+
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-dark;
+}
+
+.hint {
+    -fx-text-fill: #5d6b5f;
+    -fx-font-size: 12px;
+}
+
+.button-primary {
+    -fx-background-color: -fm-green;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button-primary:hover {
+    -fx-background-color: #24692a;
+}
+
+.button-secondary {
+    -fx-background-color: white;
+    -fx-text-fill: -fm-dark;
+    -fx-border-color: #b5c7b3;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+
+.button-danger {
+    -fx-background-color: -fm-red;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button-primary:disabled, .button-danger:disabled, .button-secondary:disabled {
+    -fx-opacity: 0.45;
+}
+
+.status {
+    -fx-padding: 8 10 8 10;
+    -fx-background-radius: 5;
+}
+
+.status-error {
+    -fx-background-color: #fdecea;
+    -fx-text-fill: -fm-red;
+}
+
+.status-success {
+    -fx-background-color: #e6f4e7;
+    -fx-text-fill: #1e6b34;
+}
+
+.status-info {
+    -fx-background-color: #fff4e5;
+    -fx-text-fill: #8a4b00;
+}
+
+.welcome-banner {
+    -fx-background-color: #e6f4e7;
+    -fx-text-fill: #1e6b34;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 5;
+}
+
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #e1e9de;
+}
+
+.tab-pane .tab {
+    -fx-padding: 4 14 4 14;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: white;
+}
+
+.table-view {
+    -fx-border-color: #dbe4d8;
+}
+
+.stock-in {
+    -fx-text-fill: #1e6b34;
+    -fx-font-weight: bold;
+}
+
+.stock-low {
+    -fx-text-fill: -fm-orange;
+    -fx-font-weight: bold;
+}
+
+.stock-out {
+    -fx-text-fill: -fm-red;
+    -fx-font-weight: bold;
+}
+
+.order-open {
+    -fx-text-fill: #1565c0;
+    -fx-font-weight: bold;
+}
+
+.order-moving {
+    -fx-text-fill: -fm-orange;
+    -fx-font-weight: bold;
+}
+
+.order-done {
+    -fx-text-fill: #1e6b34;
+    -fx-font-weight: bold;
+}
+
+.order-cancelled {
+    -fx-text-fill: #757575;
+    -fx-font-weight: bold;
+}
+
+.blocked-date {
+    -fx-background-color: #eeeeee;
+    -fx-text-fill: #b0b0b0;
+}
+
+.stat-card {
+    -fx-background-color: #eef6ec;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+    -fx-spacing: 2;
+    -fx-min-width: 150;
+}
+
+.stat-title {
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-green;
+}
+
+.stat-value {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-dark;
+}
+
+.bill-box {
+    -fx-background-color: #f7faf6;
+    -fx-border-color: #dbe4d8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 10;
+}
+
+.bill-label {
+    -fx-text-fill: #3e4a40;
+}
+
+.bill-detail {
+    -fx-text-fill: #6b776d;
+    -fx-font-size: 11px;
+}
+
+.bill-amount {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-text-fill: #1f2a21;
+}
+
+.bill-total {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-dark;
+}
+
+.invoice-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fm-dark;
+}
+
+.cancelled-stamp {
+    -fx-text-fill: -fm-red;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-border-color: -fm-red;
+    -fx-border-width: 2;
+    -fx-padding: 2 10 2 10;
+}
+
+.problem-box {
+    -fx-background-color: #fff4e5;
+    -fx-background-radius: 5;
+    -fx-padding: 8 10 8 10;
+}
+
+.problem-text {
+    -fx-text-fill: #8a4b00;
+}
