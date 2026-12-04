@@ -1,0 +1,139 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4D2B
+  ArrowColor #1B4D2B
+  HeaderBackgroundColor #E6F2E3
+}
+title FreshMart - Builder, State and Observer patterns
+
+package "builder (Builder pattern)" #F5FAF4 {
+  class E314115_OrderBuilder <<Builder>> {
+    + {static} MAX_DAYS_AHEAD : int = 14
+    - clock : Clock
+    - pricingStrategies : E314115_PricingStrategyRegistry
+    - orderId : String
+    - customer : E314115_Customer
+    - items : Map<E314115_Product, Integer>
+    - deliveryDate : LocalDate
+    - timeSlot : E314115_DeliveryTimeSlot
+    - initialState : E314115_OrderState
+    + withOrderId(id : String) : E314115_OrderBuilder
+    + forCustomer(c : E314115_Customer) : E314115_OrderBuilder
+    + addProduct(p : E314115_Product, qty : int) : E314115_OrderBuilder
+    + changeQuantity(p : E314115_Product, qty : int) : E314115_OrderBuilder
+    + removeProduct(p : E314115_Product) : E314115_OrderBuilder
+    + deliverOn(date : LocalDate) : E314115_OrderBuilder
+    + inTimeSlot(slot : E314115_DeliveryTimeSlot) : E314115_OrderBuilder
+    + validate() : List<String>
+    + isValid() : boolean
+    + build() : E314115_Order
+    + buildPreview() : E314115_Order
+    + getProductTotal() : BigDecimal
+  }
+}
+
+class E314115_Order <<Context / Subject>> {
+  - state : E314115_OrderState
+  - observers : List<E314115_OrderObserver>
+  + advance() : void
+  + cancel() : void
+  + changeState(next : E314115_OrderState) : void
+  + attach(o : E314115_OrderObserver) : void
+  + detach(o : E314115_OrderObserver) : void
+  + notifyObservers(prev, next : E314115_OrderStatus) : void
+  + announcePlaced() : void
+}
+
+package "state (State pattern)" #F5FAF4 {
+  interface E314115_OrderState <<State>> {
+    + getStatus() : E314115_OrderStatus
+    + advance(order : E314115_Order) : void
+    + cancel(order : E314115_Order) : void
+    + canAdvance() : boolean
+    + canCancel() : boolean
+    + nextActionLabel() : String
+    + {static} forStatus(s : E314115_OrderStatus) : E314115_OrderState
+  }
+  abstract class E314115_AbstractOrderState {
+    + advance(order : E314115_Order) : void
+    + cancel(order : E314115_Order) : void
+    + canAdvance() : boolean
+    + canCancel() : boolean
+  }
+  class E314115_PlacedState <<ConcreteState>> {
+    + {static} INSTANCE : E314115_PlacedState
+    + advance(order) : void  // -> Packed
+    + cancel(order) : void   // -> Cancelled
+  }
+  class E314115_PackedState <<ConcreteState>> {
+    + {static} INSTANCE : E314115_PackedState
+    + advance(order) : void  // -> Out for Delivery
+    + cancel(order) : void   // -> Cancelled
+  }
+  class E314115_OutForDeliveryState <<ConcreteState>> {
+    + {static} INSTANCE : E314115_OutForDeliveryState
+    + advance(order) : void  // -> Delivered
+    + cancel(order) : void   // refused
+  }
+  class E314115_DeliveredState <<ConcreteState>> {
+    + {static} INSTANCE : E314115_DeliveredState
+  }
+  class E314115_CancelledState <<ConcreteState>> {
+    + {static} INSTANCE : E314115_CancelledState
+    + cancel(order) : void   // refused
+  }
+}
+
+package "observer (Observer pattern)" #F5FAF4 {
+  interface E314115_OrderSubject <<Subject>> {
+    + attach(o : E314115_OrderObserver) : void
+    + detach(o : E314115_OrderObserver) : void
+    + notifyObservers(prev, next : E314115_OrderStatus) : void
+  }
+  interface E314115_OrderObserver <<Observer>> {
+    + onOrderStatusChanged(order : E314115_Order, prev : E314115_OrderStatus, next : E314115_OrderStatus) : void
+  }
+  class E314115_CustomerNotificationObserver <<ConcreteObserver>> {
+    - notificationRepository : E314115_NotificationRepository
+    - clock : Clock
+    + onOrderStatusChanged(order, prev, next) : void
+  }
+  class E314115_EmailNotificationObserver <<ConcreteObserver>> {
+    - outbox : E314115_EmailOutbox
+    - clock : Clock
+    + onOrderStatusChanged(order, prev, next) : void
+  }
+  class E314115_StatusMessageWriter <<utility>> {
+    + {static} messageFor(order, status) : String
+    + {static} subjectFor(order, status) : String
+  }
+}
+
+E314115_OrderBuilder ..> E314115_Order : <<creates>>
+E314115_OrderBuilder --> "1" E314115_OrderState : initial state (Placed)
+
+E314115_Order o--> "1" E314115_OrderState : current state
+E314115_OrderState <|.. E314115_AbstractOrderState
+E314115_AbstractOrderState <|-- E314115_PlacedState
+E314115_AbstractOrderState <|-- E314115_PackedState
+E314115_AbstractOrderState <|-- E314115_OutForDeliveryState
+E314115_AbstractOrderState <|-- E314115_DeliveredState
+E314115_AbstractOrderState <|-- E314115_CancelledState
+E314115_PlacedState ..> E314115_PackedState : next
+E314115_PackedState ..> E314115_OutForDeliveryState : next
+E314115_OutForDeliveryState ..> E314115_DeliveredState : next
+
+E314115_OrderSubject <|.. E314115_Order
+E314115_Order o--> "0..*" E314115_OrderObserver : notifies
+E314115_OrderObserver <|.. E314115_CustomerNotificationObserver
+E314115_OrderObserver <|.. E314115_EmailNotificationObserver
+E314115_CustomerNotificationObserver ..> E314115_StatusMessageWriter
+E314115_EmailNotificationObserver ..> E314115_StatusMessageWriter
+@enduml

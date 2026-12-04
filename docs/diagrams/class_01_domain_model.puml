@@ -1,0 +1,174 @@
+@startuml
+!pragma layout smetana
+skinparam dpi 150
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam classFontStyle bold
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #1B4D2B
+  ArrowColor #1B4D2B
+  HeaderBackgroundColor #E6F2E3
+}
+title FreshMart - Domain model (package com.freshmart.model)
+
+abstract class E314115_Person {
+  - fullName : String
+  - contactNumber : String
+  - emailAddress : String
+  # E314115_Person(fullName : String, contactNumber : String, emailAddress : String)
+  + {abstract} getRole() : String
+  + getFullName() : String
+  + setFullName(fullName : String) : void
+  + getContactNumber() : String
+  + setContactNumber(contactNumber : String) : void
+  + getEmailAddress() : String
+  + setEmailAddress(emailAddress : String) : void
+}
+
+class E314115_Customer {
+  - nic : String {readOnly}
+  - deliveryAddress : String
+  - passwordHash : String
+  - registeredOn : LocalDate {readOnly}
+  + getRole() : String
+  + getNic() : String
+  + getDeliveryAddress() : String
+  + setDeliveryAddress(address : String) : void
+  + getPasswordHash() : String
+  + setPasswordHash(hash : String) : void
+  + equals(other : Object) : boolean
+}
+
+class E314115_Administrator {
+  - username : String {readOnly}
+  - passwordHash : String {readOnly}
+  + getRole() : String
+  + getUsername() : String
+}
+
+class E314115_Product {
+  + {static} LOW_STOCK_THRESHOLD : int = 10
+  - productId : String {readOnly}
+  - productName : String
+  - category : E314115_Category
+  - unitPrice : BigDecimal
+  - stockQuantity : int
+  - stockStatus : E314115_StockStatus
+  + isOrderable() : boolean
+  + reduceStock(quantity : int) : void
+  + restoreStock(quantity : int) : void
+  + refreshStatusFromQuantity() : void
+  + getters / setters
+}
+
+enum E314115_Category {
+  VEGETABLES
+  FRUITS
+  DAIRY
+  HOUSEHOLD_ESSENTIALS
+  - displayName : String
+  - idPrefix : String
+  + getDisplayName() : String
+}
+
+enum E314115_StockStatus {
+  IN_STOCK
+  LOW_STOCK
+  OUT_OF_STOCK
+  + {static} fromQuantity(qty : int, threshold : int) : E314115_StockStatus
+}
+
+enum E314115_DeliveryTimeSlot {
+  MORNING
+  AFTERNOON
+  EVENING
+  + getDisplayName() : String
+}
+
+enum E314115_OrderStatus {
+  PLACED
+  PACKED
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}
+
+class E314115_Order {
+  - orderId : String {readOnly}
+  - customer : E314115_Customer
+  - lines : List<E314115_OrderLine>
+  - deliveryDate : LocalDate
+  - timeSlot : E314115_DeliveryTimeSlot
+  - placedAt : LocalDateTime
+  - state : E314115_OrderState
+  - observers : List<E314115_OrderObserver>
+  + advance() : void
+  + cancel() : void
+  + canCancel() : boolean
+  + canAdvance() : boolean
+  + changeState(next : E314115_OrderState) : void
+  + getStatus() : E314115_OrderStatus
+  + attach(o : E314115_OrderObserver) : void
+  + detach(o : E314115_OrderObserver) : void
+  + notifyObservers(prev, next : E314115_OrderStatus) : void
+  + announcePlaced() : void
+  + getProductTotal() : BigDecimal
+  + getSubtotalsByCategory() : Map<E314115_Category, BigDecimal>
+  + getItemCount() : int
+}
+
+class E314115_OrderLine <<record>> {
+  + productId : String
+  + productName : String
+  + category : E314115_Category
+  + unitPrice : BigDecimal
+  + quantity : int
+  + {static} of(p : E314115_Product, qty : int) : E314115_OrderLine
+  + lineTotal() : BigDecimal
+}
+
+class E314115_Invoice {
+  - invoiceNumber : String
+  - order : E314115_Order
+  - bill : E314115_Bill
+  - issuedAt : LocalDateTime
+  + getProductTotal() : BigDecimal
+  + getDiscountTotal() : BigDecimal
+  + getDeliveryFee() : BigDecimal
+  + getTaxTotal() : BigDecimal
+  + getFinalAmount() : BigDecimal
+  + isCancelled() : boolean
+}
+
+class E314115_Notification <<record>> {
+  + notificationId : long
+  + customerNic : String
+  + orderId : String
+  + status : E314115_OrderStatus
+  + message : String
+  + createdAt : LocalDateTime
+}
+
+class E314115_EmailMessage <<record>> {
+  + recipient : String
+  + subject : String
+  + body : String
+  + sentAt : LocalDateTime
+}
+
+E314115_Person <|-- E314115_Customer
+E314115_Person <|-- E314115_Administrator
+
+E314115_Customer "1" <-- "0..*" E314115_Order : placed by >
+E314115_Order *-- "1..*" E314115_OrderLine : contains >
+E314115_Order --> "1" E314115_DeliveryTimeSlot
+E314115_Order ..> E314115_OrderStatus : reports
+E314115_OrderLine --> "1" E314115_Category
+E314115_OrderLine ..> E314115_Product : copied from
+E314115_Product --> "1" E314115_Category
+E314115_Product --> "1" E314115_StockStatus
+E314115_Invoice --> "1" E314115_Order : for >
+E314115_Notification ..> E314115_OrderStatus
+@enduml
