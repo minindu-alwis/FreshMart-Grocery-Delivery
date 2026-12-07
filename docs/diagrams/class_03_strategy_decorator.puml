@@ -14,8 +14,8 @@ skinparam class {
 title FreshMart - Strategy and Decorator patterns (pricing and billing)
 
 package "strategy (Strategy pattern)" #F5FAF4 {
-  interface E314115_PricingStrategy <<Strategy>> {
-    + getCategory() : E314115_Category
+  interface K2703093_PricingStrategy <<Strategy>> {
+    + getCategory() : K2703093_Category
     + getDeliveryFee() : BigDecimal
     + getMinimumOrderValue() : BigDecimal
     + getDiscountRate() : BigDecimal
@@ -23,81 +23,81 @@ package "strategy (Strategy pattern)" #F5FAF4 {
     + calculateDiscount(subtotal : BigDecimal) : BigDecimal
     + calculateTax(taxable : BigDecimal) : BigDecimal
   }
-  abstract class E314115_CategoryPricingStrategy {
-    - category : E314115_Category
+  abstract class K2703093_CategoryPricingStrategy {
+    - category : K2703093_Category
     - deliveryFee : BigDecimal
     - minimumOrderValue : BigDecimal
     - discountRate : BigDecimal
     - taxRate : BigDecimal
-    # E314115_CategoryPricingStrategy(category, fee, minimum, discount, tax : String)
+    # K2703093_CategoryPricingStrategy(category, fee, minimum, discount, tax : String)
   }
-  class E314115_VegetablesPricingStrategy <<ConcreteStrategy>> {
+  class K2703093_VegetablesPricingStrategy <<ConcreteStrategy>> {
     300 | 2,000 | 5% | 5%
   }
-  class E314115_FruitsPricingStrategy <<ConcreteStrategy>> {
+  class K2703093_FruitsPricingStrategy <<ConcreteStrategy>> {
     350 | 2,500 | 5% | 5%
   }
-  class E314115_DairyPricingStrategy <<ConcreteStrategy>> {
+  class K2703093_DairyPricingStrategy <<ConcreteStrategy>> {
     400 | 3,000 | 8% | 8%
   }
-  class E314115_HouseholdEssentialsPricingStrategy <<ConcreteStrategy>> {
+  class K2703093_HouseholdEssentialsPricingStrategy <<ConcreteStrategy>> {
     500 | 4,000 | 10% | 10%
   }
-  class E314115_PricingStrategyRegistry {
-    - strategies : EnumMap<E314115_Category, E314115_PricingStrategy>
-    + {static} createDefault() : E314115_PricingStrategyRegistry
-    + register(s : E314115_PricingStrategy) : void
-    + strategyFor(c : E314115_Category) : E314115_PricingStrategy
-    + getAll() : Collection<E314115_PricingStrategy>
-    + minimumOrderValueFor(c : Set<E314115_Category>) : BigDecimal
+  class K2703093_PricingStrategyRegistry {
+    - strategies : EnumMap<K2703093_Category, K2703093_PricingStrategy>
+    + {static} createDefault() : K2703093_PricingStrategyRegistry
+    + register(s : K2703093_PricingStrategy) : void
+    + strategyFor(c : K2703093_Category) : K2703093_PricingStrategy
+    + getAll() : Collection<K2703093_PricingStrategy>
+    + minimumOrderValueFor(c : Set<K2703093_Category>) : BigDecimal
   }
 }
 
 package "decorator (Decorator pattern)" #F5FAF4 {
-  interface E314115_Bill <<Component>> {
-    + getOrder() : E314115_Order
+  interface K2703093_Bill <<Component>> {
+    + getOrder() : K2703093_Order
     + getAmount() : BigDecimal
-    + getLines() : List<E314115_BillLine>
-    + getDiscountFor(c : E314115_Category) : BigDecimal
+    + getLines() : List<K2703093_BillLine>
+    + getDiscountFor(c : K2703093_Category) : BigDecimal
   }
-  class E314115_ProductTotalBill <<ConcreteComponent>> {
-    - order : E314115_Order
+  class K2703093_ProductTotalBill <<ConcreteComponent>> {
+    - order : K2703093_Order
     + getAmount() : BigDecimal
-    + getLines() : List<E314115_BillLine>
+    + getLines() : List<K2703093_BillLine>
   }
-  abstract class E314115_BillDecorator <<Decorator>> {
-    # wrappedBill : E314115_Bill
-    # pricingStrategies : E314115_PricingStrategyRegistry
+  abstract class K2703093_BillDecorator <<Decorator>> {
+    # wrappedBill : K2703093_Bill
+    # pricingStrategies : K2703093_PricingStrategyRegistry
     - cachedAdjustment : BigDecimal
     # {abstract} calculateAdjustment() : BigDecimal
-    # {abstract} getStep() : E314115_BillStep
+    # {abstract} getStep() : K2703093_BillStep
     # {abstract} getDescription() : String
     # {abstract} getDetails() : List<String>
     # getAdjustment() : BigDecimal
     + getAmount() : BigDecimal
-    + getLines() : List<E314115_BillLine>
+    + getLines() : List<K2703093_BillLine>
   }
-  class E314115_DiscountDecorator <<ConcreteDecorator>> {
+  class K2703093_DiscountDecorator <<ConcreteDecorator>> {
     + {static} DISCOUNT_THRESHOLD : BigDecimal = 10000.00
-    - discountsByCategory : Map<E314115_Category, BigDecimal>
+    - discountsByCategory : Map<K2703093_Category, BigDecimal>
     + isEligible() : boolean
-    + getDiscountFor(c : E314115_Category) : BigDecimal
+    + getDiscountFor(c : K2703093_Category) : BigDecimal
   }
-  class E314115_DeliveryFeeDecorator <<ConcreteDecorator>> {
-    - chargedCategory : E314115_Category
+  class K2703093_DeliveryFeeDecorator <<ConcreteDecorator>> {
+    - chargedCategory : K2703093_Category
   }
-  class E314115_TaxDecorator <<ConcreteDecorator>> {
-    - taxByCategory : Map<E314115_Category, BigDecimal>
-    - taxableByCategory : Map<E314115_Category, BigDecimal>
+  class K2703093_TaxDecorator <<ConcreteDecorator>> {
+    - taxByCategory : Map<K2703093_Category, BigDecimal>
+    - taxableByCategory : Map<K2703093_Category, BigDecimal>
   }
-  class E314115_BillLine <<record>> {
-    + step : E314115_BillStep
+  class K2703093_BillLine <<record>> {
+    + step : K2703093_BillStep
     + description : String
     + amount : BigDecimal
     + runningTotal : BigDecimal
     + details : List<String>
   }
-  enum E314115_BillStep {
+  enum K2703093_BillStep {
     PRODUCT_TOTAL
     DISCOUNT
     DELIVERY_FEE
@@ -105,34 +105,34 @@ package "decorator (Decorator pattern)" #F5FAF4 {
   }
 }
 
-class E314115_BillingService {
-  - pricingStrategies : E314115_PricingStrategyRegistry
+class K2703093_BillingService {
+  - pricingStrategies : K2703093_PricingStrategyRegistry
   - clock : Clock
-  + createBill(order : E314115_Order) : E314115_Bill
-  + previewBill(b : E314115_OrderBuilder) : E314115_Bill
-  + createInvoice(order : E314115_Order) : E314115_Invoice
+  + createBill(order : K2703093_Order) : K2703093_Bill
+  + previewBill(b : K2703093_OrderBuilder) : K2703093_Bill
+  + createInvoice(order : K2703093_Order) : K2703093_Invoice
 }
 
-E314115_PricingStrategy <|.. E314115_CategoryPricingStrategy
-E314115_CategoryPricingStrategy <|-- E314115_VegetablesPricingStrategy
-E314115_CategoryPricingStrategy <|-- E314115_FruitsPricingStrategy
-E314115_CategoryPricingStrategy <|-- E314115_DairyPricingStrategy
-E314115_CategoryPricingStrategy <|-- E314115_HouseholdEssentialsPricingStrategy
-E314115_PricingStrategyRegistry o--> "1..*" E314115_PricingStrategy : by category
+K2703093_PricingStrategy <|.. K2703093_CategoryPricingStrategy
+K2703093_CategoryPricingStrategy <|-- K2703093_VegetablesPricingStrategy
+K2703093_CategoryPricingStrategy <|-- K2703093_FruitsPricingStrategy
+K2703093_CategoryPricingStrategy <|-- K2703093_DairyPricingStrategy
+K2703093_CategoryPricingStrategy <|-- K2703093_HouseholdEssentialsPricingStrategy
+K2703093_PricingStrategyRegistry o--> "1..*" K2703093_PricingStrategy : by category
 
-E314115_Bill <|.. E314115_ProductTotalBill
-E314115_Bill <|.. E314115_BillDecorator
-E314115_BillDecorator o--> "1" E314115_Bill : wraps
-E314115_BillDecorator <|-- E314115_DiscountDecorator
-E314115_BillDecorator <|-- E314115_DeliveryFeeDecorator
-E314115_BillDecorator <|-- E314115_TaxDecorator
-E314115_BillDecorator --> "1" E314115_PricingStrategyRegistry : rates from
-E314115_Bill ..> E314115_BillLine : produces
-E314115_BillLine --> E314115_BillStep
+K2703093_Bill <|.. K2703093_ProductTotalBill
+K2703093_Bill <|.. K2703093_BillDecorator
+K2703093_BillDecorator o--> "1" K2703093_Bill : wraps
+K2703093_BillDecorator <|-- K2703093_DiscountDecorator
+K2703093_BillDecorator <|-- K2703093_DeliveryFeeDecorator
+K2703093_BillDecorator <|-- K2703093_TaxDecorator
+K2703093_BillDecorator --> "1" K2703093_PricingStrategyRegistry : rates from
+K2703093_Bill ..> K2703093_BillLine : produces
+K2703093_BillLine --> K2703093_BillStep
 
-E314115_BillingService ..> E314115_ProductTotalBill : <<creates>>
-E314115_BillingService ..> E314115_DiscountDecorator : <<creates>>
-E314115_BillingService ..> E314115_DeliveryFeeDecorator : <<creates>>
-E314115_BillingService ..> E314115_TaxDecorator : <<creates>>
-E314115_BillingService --> "1" E314115_PricingStrategyRegistry
+K2703093_BillingService ..> K2703093_ProductTotalBill : <<creates>>
+K2703093_BillingService ..> K2703093_DiscountDecorator : <<creates>>
+K2703093_BillingService ..> K2703093_DeliveryFeeDecorator : <<creates>>
+K2703093_BillingService ..> K2703093_TaxDecorator : <<creates>>
+K2703093_BillingService --> "1" K2703093_PricingStrategyRegistry
 @enduml

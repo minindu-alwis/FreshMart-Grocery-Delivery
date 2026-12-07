@@ -13,11 +13,11 @@ skinparam class {
 }
 title FreshMart - Domain model (package com.freshmart.model)
 
-abstract class E314115_Person {
+abstract class K2703093_Person {
   - fullName : String
   - contactNumber : String
   - emailAddress : String
-  # E314115_Person(fullName : String, contactNumber : String, emailAddress : String)
+  # K2703093_Person(fullName : String, contactNumber : String, emailAddress : String)
   + {abstract} getRole() : String
   + getFullName() : String
   + setFullName(fullName : String) : void
@@ -27,7 +27,7 @@ abstract class E314115_Person {
   + setEmailAddress(emailAddress : String) : void
 }
 
-class E314115_Customer {
+class K2703093_Customer {
   - nic : String {readOnly}
   - deliveryAddress : String
   - passwordHash : String
@@ -41,21 +41,21 @@ class E314115_Customer {
   + equals(other : Object) : boolean
 }
 
-class E314115_Administrator {
+class K2703093_Administrator {
   - username : String {readOnly}
   - passwordHash : String {readOnly}
   + getRole() : String
   + getUsername() : String
 }
 
-class E314115_Product {
+class K2703093_Product {
   + {static} LOW_STOCK_THRESHOLD : int = 10
   - productId : String {readOnly}
   - productName : String
-  - category : E314115_Category
+  - category : K2703093_Category
   - unitPrice : BigDecimal
   - stockQuantity : int
-  - stockStatus : E314115_StockStatus
+  - stockStatus : K2703093_StockStatus
   + isOrderable() : boolean
   + reduceStock(quantity : int) : void
   + restoreStock(quantity : int) : void
@@ -63,7 +63,7 @@ class E314115_Product {
   + getters / setters
 }
 
-enum E314115_Category {
+enum K2703093_Category {
   VEGETABLES
   FRUITS
   DAIRY
@@ -73,21 +73,21 @@ enum E314115_Category {
   + getDisplayName() : String
 }
 
-enum E314115_StockStatus {
+enum K2703093_StockStatus {
   IN_STOCK
   LOW_STOCK
   OUT_OF_STOCK
-  + {static} fromQuantity(qty : int, threshold : int) : E314115_StockStatus
+  + {static} fromQuantity(qty : int, threshold : int) : K2703093_StockStatus
 }
 
-enum E314115_DeliveryTimeSlot {
+enum K2703093_DeliveryTimeSlot {
   MORNING
   AFTERNOON
   EVENING
   + getDisplayName() : String
 }
 
-enum E314115_OrderStatus {
+enum K2703093_OrderStatus {
   PLACED
   PACKED
   OUT_FOR_DELIVERY
@@ -95,44 +95,44 @@ enum E314115_OrderStatus {
   CANCELLED
 }
 
-class E314115_Order {
+class K2703093_Order {
   - orderId : String {readOnly}
-  - customer : E314115_Customer
-  - lines : List<E314115_OrderLine>
+  - customer : K2703093_Customer
+  - lines : List<K2703093_OrderLine>
   - deliveryDate : LocalDate
-  - timeSlot : E314115_DeliveryTimeSlot
+  - timeSlot : K2703093_DeliveryTimeSlot
   - placedAt : LocalDateTime
-  - state : E314115_OrderState
-  - observers : List<E314115_OrderObserver>
+  - state : K2703093_OrderState
+  - observers : List<K2703093_OrderObserver>
   + advance() : void
   + cancel() : void
   + canCancel() : boolean
   + canAdvance() : boolean
-  + changeState(next : E314115_OrderState) : void
-  + getStatus() : E314115_OrderStatus
-  + attach(o : E314115_OrderObserver) : void
-  + detach(o : E314115_OrderObserver) : void
-  + notifyObservers(prev, next : E314115_OrderStatus) : void
+  + changeState(next : K2703093_OrderState) : void
+  + getStatus() : K2703093_OrderStatus
+  + attach(o : K2703093_OrderObserver) : void
+  + detach(o : K2703093_OrderObserver) : void
+  + notifyObservers(prev, next : K2703093_OrderStatus) : void
   + announcePlaced() : void
   + getProductTotal() : BigDecimal
-  + getSubtotalsByCategory() : Map<E314115_Category, BigDecimal>
+  + getSubtotalsByCategory() : Map<K2703093_Category, BigDecimal>
   + getItemCount() : int
 }
 
-class E314115_OrderLine <<record>> {
+class K2703093_OrderLine <<record>> {
   + productId : String
   + productName : String
-  + category : E314115_Category
+  + category : K2703093_Category
   + unitPrice : BigDecimal
   + quantity : int
-  + {static} of(p : E314115_Product, qty : int) : E314115_OrderLine
+  + {static} of(p : K2703093_Product, qty : int) : K2703093_OrderLine
   + lineTotal() : BigDecimal
 }
 
-class E314115_Invoice {
+class K2703093_Invoice {
   - invoiceNumber : String
-  - order : E314115_Order
-  - bill : E314115_Bill
+  - order : K2703093_Order
+  - bill : K2703093_Bill
   - issuedAt : LocalDateTime
   + getProductTotal() : BigDecimal
   + getDiscountTotal() : BigDecimal
@@ -142,33 +142,33 @@ class E314115_Invoice {
   + isCancelled() : boolean
 }
 
-class E314115_Notification <<record>> {
+class K2703093_Notification <<record>> {
   + notificationId : long
   + customerNic : String
   + orderId : String
-  + status : E314115_OrderStatus
+  + status : K2703093_OrderStatus
   + message : String
   + createdAt : LocalDateTime
 }
 
-class E314115_EmailMessage <<record>> {
+class K2703093_EmailMessage <<record>> {
   + recipient : String
   + subject : String
   + body : String
   + sentAt : LocalDateTime
 }
 
-E314115_Person <|-- E314115_Customer
-E314115_Person <|-- E314115_Administrator
+K2703093_Person <|-- K2703093_Customer
+K2703093_Person <|-- K2703093_Administrator
 
-E314115_Customer "1" <-- "0..*" E314115_Order : placed by >
-E314115_Order *-- "1..*" E314115_OrderLine : contains >
-E314115_Order --> "1" E314115_DeliveryTimeSlot
-E314115_Order ..> E314115_OrderStatus : reports
-E314115_OrderLine --> "1" E314115_Category
-E314115_OrderLine ..> E314115_Product : copied from
-E314115_Product --> "1" E314115_Category
-E314115_Product --> "1" E314115_StockStatus
-E314115_Invoice --> "1" E314115_Order : for >
-E314115_Notification ..> E314115_OrderStatus
+K2703093_Customer "1" <-- "0..*" K2703093_Order : placed by >
+K2703093_Order *-- "1..*" K2703093_OrderLine : contains >
+K2703093_Order --> "1" K2703093_DeliveryTimeSlot
+K2703093_Order ..> K2703093_OrderStatus : reports
+K2703093_OrderLine --> "1" K2703093_Category
+K2703093_OrderLine ..> K2703093_Product : copied from
+K2703093_Product --> "1" K2703093_Category
+K2703093_Product --> "1" K2703093_StockStatus
+K2703093_Invoice --> "1" K2703093_Order : for >
+K2703093_Notification ..> K2703093_OrderStatus
 @enduml
