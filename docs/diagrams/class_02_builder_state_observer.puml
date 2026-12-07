@@ -14,126 +14,126 @@ skinparam class {
 title FreshMart - Builder, State and Observer patterns
 
 package "builder (Builder pattern)" #F5FAF4 {
-  class E314115_OrderBuilder <<Builder>> {
+  class K2703093_OrderBuilder <<Builder>> {
     + {static} MAX_DAYS_AHEAD : int = 14
     - clock : Clock
-    - pricingStrategies : E314115_PricingStrategyRegistry
+    - pricingStrategies : K2703093_PricingStrategyRegistry
     - orderId : String
-    - customer : E314115_Customer
-    - items : Map<E314115_Product, Integer>
+    - customer : K2703093_Customer
+    - items : Map<K2703093_Product, Integer>
     - deliveryDate : LocalDate
-    - timeSlot : E314115_DeliveryTimeSlot
-    - initialState : E314115_OrderState
-    + withOrderId(id : String) : E314115_OrderBuilder
-    + forCustomer(c : E314115_Customer) : E314115_OrderBuilder
-    + addProduct(p : E314115_Product, qty : int) : E314115_OrderBuilder
-    + changeQuantity(p : E314115_Product, qty : int) : E314115_OrderBuilder
-    + removeProduct(p : E314115_Product) : E314115_OrderBuilder
-    + deliverOn(date : LocalDate) : E314115_OrderBuilder
-    + inTimeSlot(slot : E314115_DeliveryTimeSlot) : E314115_OrderBuilder
+    - timeSlot : K2703093_DeliveryTimeSlot
+    - initialState : K2703093_OrderState
+    + withOrderId(id : String) : K2703093_OrderBuilder
+    + forCustomer(c : K2703093_Customer) : K2703093_OrderBuilder
+    + addProduct(p : K2703093_Product, qty : int) : K2703093_OrderBuilder
+    + changeQuantity(p : K2703093_Product, qty : int) : K2703093_OrderBuilder
+    + removeProduct(p : K2703093_Product) : K2703093_OrderBuilder
+    + deliverOn(date : LocalDate) : K2703093_OrderBuilder
+    + inTimeSlot(slot : K2703093_DeliveryTimeSlot) : K2703093_OrderBuilder
     + validate() : List<String>
     + isValid() : boolean
-    + build() : E314115_Order
-    + buildPreview() : E314115_Order
+    + build() : K2703093_Order
+    + buildPreview() : K2703093_Order
     + getProductTotal() : BigDecimal
   }
 }
 
-class E314115_Order <<Context / Subject>> {
-  - state : E314115_OrderState
-  - observers : List<E314115_OrderObserver>
+class K2703093_Order <<Context / Subject>> {
+  - state : K2703093_OrderState
+  - observers : List<K2703093_OrderObserver>
   + advance() : void
   + cancel() : void
-  + changeState(next : E314115_OrderState) : void
-  + attach(o : E314115_OrderObserver) : void
-  + detach(o : E314115_OrderObserver) : void
-  + notifyObservers(prev, next : E314115_OrderStatus) : void
+  + changeState(next : K2703093_OrderState) : void
+  + attach(o : K2703093_OrderObserver) : void
+  + detach(o : K2703093_OrderObserver) : void
+  + notifyObservers(prev, next : K2703093_OrderStatus) : void
   + announcePlaced() : void
 }
 
 package "state (State pattern)" #F5FAF4 {
-  interface E314115_OrderState <<State>> {
-    + getStatus() : E314115_OrderStatus
-    + advance(order : E314115_Order) : void
-    + cancel(order : E314115_Order) : void
+  interface K2703093_OrderState <<State>> {
+    + getStatus() : K2703093_OrderStatus
+    + advance(order : K2703093_Order) : void
+    + cancel(order : K2703093_Order) : void
     + canAdvance() : boolean
     + canCancel() : boolean
     + nextActionLabel() : String
-    + {static} forStatus(s : E314115_OrderStatus) : E314115_OrderState
+    + {static} forStatus(s : K2703093_OrderStatus) : K2703093_OrderState
   }
-  abstract class E314115_AbstractOrderState {
-    + advance(order : E314115_Order) : void
-    + cancel(order : E314115_Order) : void
+  abstract class K2703093_AbstractOrderState {
+    + advance(order : K2703093_Order) : void
+    + cancel(order : K2703093_Order) : void
     + canAdvance() : boolean
     + canCancel() : boolean
   }
-  class E314115_PlacedState <<ConcreteState>> {
-    + {static} INSTANCE : E314115_PlacedState
+  class K2703093_PlacedState <<ConcreteState>> {
+    + {static} INSTANCE : K2703093_PlacedState
     + advance(order) : void  // -> Packed
     + cancel(order) : void   // -> Cancelled
   }
-  class E314115_PackedState <<ConcreteState>> {
-    + {static} INSTANCE : E314115_PackedState
+  class K2703093_PackedState <<ConcreteState>> {
+    + {static} INSTANCE : K2703093_PackedState
     + advance(order) : void  // -> Out for Delivery
     + cancel(order) : void   // -> Cancelled
   }
-  class E314115_OutForDeliveryState <<ConcreteState>> {
-    + {static} INSTANCE : E314115_OutForDeliveryState
+  class K2703093_OutForDeliveryState <<ConcreteState>> {
+    + {static} INSTANCE : K2703093_OutForDeliveryState
     + advance(order) : void  // -> Delivered
     + cancel(order) : void   // refused
   }
-  class E314115_DeliveredState <<ConcreteState>> {
-    + {static} INSTANCE : E314115_DeliveredState
+  class K2703093_DeliveredState <<ConcreteState>> {
+    + {static} INSTANCE : K2703093_DeliveredState
   }
-  class E314115_CancelledState <<ConcreteState>> {
-    + {static} INSTANCE : E314115_CancelledState
+  class K2703093_CancelledState <<ConcreteState>> {
+    + {static} INSTANCE : K2703093_CancelledState
     + cancel(order) : void   // refused
   }
 }
 
 package "observer (Observer pattern)" #F5FAF4 {
-  interface E314115_OrderSubject <<Subject>> {
-    + attach(o : E314115_OrderObserver) : void
-    + detach(o : E314115_OrderObserver) : void
-    + notifyObservers(prev, next : E314115_OrderStatus) : void
+  interface K2703093_OrderSubject <<Subject>> {
+    + attach(o : K2703093_OrderObserver) : void
+    + detach(o : K2703093_OrderObserver) : void
+    + notifyObservers(prev, next : K2703093_OrderStatus) : void
   }
-  interface E314115_OrderObserver <<Observer>> {
-    + onOrderStatusChanged(order : E314115_Order, prev : E314115_OrderStatus, next : E314115_OrderStatus) : void
+  interface K2703093_OrderObserver <<Observer>> {
+    + onOrderStatusChanged(order : K2703093_Order, prev : K2703093_OrderStatus, next : K2703093_OrderStatus) : void
   }
-  class E314115_CustomerNotificationObserver <<ConcreteObserver>> {
-    - notificationRepository : E314115_NotificationRepository
+  class K2703093_CustomerNotificationObserver <<ConcreteObserver>> {
+    - notificationRepository : K2703093_NotificationRepository
     - clock : Clock
     + onOrderStatusChanged(order, prev, next) : void
   }
-  class E314115_EmailNotificationObserver <<ConcreteObserver>> {
-    - outbox : E314115_EmailOutbox
+  class K2703093_EmailNotificationObserver <<ConcreteObserver>> {
+    - outbox : K2703093_EmailOutbox
     - clock : Clock
     + onOrderStatusChanged(order, prev, next) : void
   }
-  class E314115_StatusMessageWriter <<utility>> {
+  class K2703093_StatusMessageWriter <<utility>> {
     + {static} messageFor(order, status) : String
     + {static} subjectFor(order, status) : String
   }
 }
 
-E314115_OrderBuilder ..> E314115_Order : <<creates>>
-E314115_OrderBuilder --> "1" E314115_OrderState : initial state (Placed)
+K2703093_OrderBuilder ..> K2703093_Order : <<creates>>
+K2703093_OrderBuilder --> "1" K2703093_OrderState : initial state (Placed)
 
-E314115_Order o--> "1" E314115_OrderState : current state
-E314115_OrderState <|.. E314115_AbstractOrderState
-E314115_AbstractOrderState <|-- E314115_PlacedState
-E314115_AbstractOrderState <|-- E314115_PackedState
-E314115_AbstractOrderState <|-- E314115_OutForDeliveryState
-E314115_AbstractOrderState <|-- E314115_DeliveredState
-E314115_AbstractOrderState <|-- E314115_CancelledState
-E314115_PlacedState ..> E314115_PackedState : next
-E314115_PackedState ..> E314115_OutForDeliveryState : next
-E314115_OutForDeliveryState ..> E314115_DeliveredState : next
+K2703093_Order o--> "1" K2703093_OrderState : current state
+K2703093_OrderState <|.. K2703093_AbstractOrderState
+K2703093_AbstractOrderState <|-- K2703093_PlacedState
+K2703093_AbstractOrderState <|-- K2703093_PackedState
+K2703093_AbstractOrderState <|-- K2703093_OutForDeliveryState
+K2703093_AbstractOrderState <|-- K2703093_DeliveredState
+K2703093_AbstractOrderState <|-- K2703093_CancelledState
+K2703093_PlacedState ..> K2703093_PackedState : next
+K2703093_PackedState ..> K2703093_OutForDeliveryState : next
+K2703093_OutForDeliveryState ..> K2703093_DeliveredState : next
 
-E314115_OrderSubject <|.. E314115_Order
-E314115_Order o--> "0..*" E314115_OrderObserver : notifies
-E314115_OrderObserver <|.. E314115_CustomerNotificationObserver
-E314115_OrderObserver <|.. E314115_EmailNotificationObserver
-E314115_CustomerNotificationObserver ..> E314115_StatusMessageWriter
-E314115_EmailNotificationObserver ..> E314115_StatusMessageWriter
+K2703093_OrderSubject <|.. K2703093_Order
+K2703093_Order o--> "0..*" K2703093_OrderObserver : notifies
+K2703093_OrderObserver <|.. K2703093_CustomerNotificationObserver
+K2703093_OrderObserver <|.. K2703093_EmailNotificationObserver
+K2703093_CustomerNotificationObserver ..> K2703093_StatusMessageWriter
+K2703093_EmailNotificationObserver ..> K2703093_StatusMessageWriter
 @enduml

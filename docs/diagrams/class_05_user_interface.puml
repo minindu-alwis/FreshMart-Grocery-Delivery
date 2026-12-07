@@ -13,84 +13,84 @@ skinparam class {
 }
 title FreshMart - User interface (package com.freshmart.ui, JavaFX)
 
-class E314115_Launcher {
+class K2703093_Launcher {
   + {static} main(args : String[]) : void
 }
-class E314115_FreshMartApp {
-  - context : E314115_AppContext
+class K2703093_FreshMartApp {
+  - context : K2703093_AppContext
   + start(stage : Stage) : void
   + {static} stylesheet() : String
 }
-interface E314115_Navigator {
+interface K2703093_Navigator {
   + showLogin() : void
   + showRegistration() : void
-  + showAdminDashboard(a : E314115_Administrator) : void
-  + showCustomerDashboard(c : E314115_Customer, msg : String) : void
+  + showAdminDashboard(a : K2703093_Administrator) : void
+  + showCustomerDashboard(c : K2703093_Customer, msg : String) : void
 }
-abstract class E314115_BaseView {
-  # context : E314115_AppContext
-  # navigator : E314115_Navigator
+abstract class K2703093_BaseView {
+  # context : K2703093_AppContext
+  # navigator : K2703093_Navigator
   + {abstract} getTitle() : String
   # {abstract} buildContent() : Node
   + createRoot() : Parent
-  # buildTabs(id : String, panes : List<E314115_DashboardPane>) : TabPane
+  # buildTabs(id : String, panes : List<K2703093_DashboardPane>) : TabPane
 }
-class E314115_LoginView
-class E314115_RegistrationView
-class E314115_AdminDashboardView
-class E314115_CustomerDashboardView
+class K2703093_LoginView
+class K2703093_RegistrationView
+class K2703093_AdminDashboardView
+class K2703093_CustomerDashboardView
 
-abstract class E314115_DashboardPane {
-  # context : E314115_AppContext
+abstract class K2703093_DashboardPane {
+  # context : K2703093_AppContext
   + {abstract} getTitle() : String
   # {abstract} build() : Node
   + {abstract} refresh() : void
   + getContent() : Node
 }
-class E314115_ProductManagementPane
-class E314115_InventoryPane
-class E314115_OrderManagementPane
-class E314115_CustomerListPane
-class E314115_ShopPane {
-  - cart : E314115_OrderBuilder
+class K2703093_ProductManagementPane
+class K2703093_InventoryPane
+class K2703093_OrderManagementPane
+class K2703093_CustomerListPane
+class K2703093_ShopPane {
+  - cart : K2703093_OrderBuilder
 }
-class E314115_OrderHistoryPane
-class E314115_NotificationsPane
-class E314115_AccountPane
+class K2703093_OrderHistoryPane
+class K2703093_NotificationsPane
+class K2703093_AccountPane
 
-class E314115_InvoiceView {
-  - invoice : E314115_Invoice
-  + {static} show(i : E314115_Invoice, owner : Window) : void
+class K2703093_InvoiceView {
+  - invoice : K2703093_Invoice
+  + {static} show(i : K2703093_Invoice, owner : Window) : void
   + createContent(onClose : Runnable) : Parent
 }
-class E314115_BillView <<utility>> {
-  + {static} create(bill : E314115_Bill, showProducts : boolean) : GridPane
+class K2703093_BillView <<utility>> {
+  + {static} create(bill : K2703093_Bill, showProducts : boolean) : GridPane
 }
-class E314115_UiHelper <<utility>>
+class K2703093_UiHelper <<utility>>
 
-E314115_Launcher ..> E314115_FreshMartApp : launches
-E314115_Navigator <|.. E314115_FreshMartApp
-E314115_FreshMartApp ..> E314115_BaseView : shows
-E314115_BaseView <|-- E314115_LoginView
-E314115_BaseView <|-- E314115_RegistrationView
-E314115_BaseView <|-- E314115_AdminDashboardView
-E314115_BaseView <|-- E314115_CustomerDashboardView
-E314115_BaseView --> "1" E314115_Navigator
+K2703093_Launcher ..> K2703093_FreshMartApp : launches
+K2703093_Navigator <|.. K2703093_FreshMartApp
+K2703093_FreshMartApp ..> K2703093_BaseView : shows
+K2703093_BaseView <|-- K2703093_LoginView
+K2703093_BaseView <|-- K2703093_RegistrationView
+K2703093_BaseView <|-- K2703093_AdminDashboardView
+K2703093_BaseView <|-- K2703093_CustomerDashboardView
+K2703093_BaseView --> "1" K2703093_Navigator
 
-E314115_AdminDashboardView *-- "4" E314115_DashboardPane
-E314115_CustomerDashboardView *-- "4" E314115_DashboardPane
-E314115_DashboardPane <|-- E314115_ProductManagementPane
-E314115_DashboardPane <|-- E314115_InventoryPane
-E314115_DashboardPane <|-- E314115_OrderManagementPane
-E314115_DashboardPane <|-- E314115_CustomerListPane
-E314115_DashboardPane <|-- E314115_ShopPane
-E314115_DashboardPane <|-- E314115_OrderHistoryPane
-E314115_DashboardPane <|-- E314115_NotificationsPane
-E314115_DashboardPane <|-- E314115_AccountPane
+K2703093_AdminDashboardView *-- "4" K2703093_DashboardPane
+K2703093_CustomerDashboardView *-- "4" K2703093_DashboardPane
+K2703093_DashboardPane <|-- K2703093_ProductManagementPane
+K2703093_DashboardPane <|-- K2703093_InventoryPane
+K2703093_DashboardPane <|-- K2703093_OrderManagementPane
+K2703093_DashboardPane <|-- K2703093_CustomerListPane
+K2703093_DashboardPane <|-- K2703093_ShopPane
+K2703093_DashboardPane <|-- K2703093_OrderHistoryPane
+K2703093_DashboardPane <|-- K2703093_NotificationsPane
+K2703093_DashboardPane <|-- K2703093_AccountPane
 
-E314115_ShopPane ..> E314115_InvoiceView
-E314115_OrderHistoryPane ..> E314115_InvoiceView
-E314115_OrderManagementPane ..> E314115_InvoiceView
-E314115_InvoiceView ..> E314115_BillView
-E314115_ShopPane ..> E314115_BillView
+K2703093_ShopPane ..> K2703093_InvoiceView
+K2703093_OrderHistoryPane ..> K2703093_InvoiceView
+K2703093_OrderManagementPane ..> K2703093_InvoiceView
+K2703093_InvoiceView ..> K2703093_BillView
+K2703093_ShopPane ..> K2703093_BillView
 @enduml

@@ -13,111 +13,111 @@ skinparam class {
 }
 title FreshMart - Services and data access (packages service, repository)
 
-class E314115_AppContext {
+class K2703093_AppContext {
   - clock : Clock
-  + getProductService() : E314115_ProductService
-  + getCustomerService() : E314115_CustomerService
-  + getOrderService() : E314115_OrderService
-  + getBillingService() : E314115_BillingService
-  + getAuthenticationService() : E314115_AuthenticationService
-  + getEmailOutbox() : E314115_EmailOutbox
-  + getNotifications(c : E314115_Customer) : List<E314115_Notification>
+  + getProductService() : K2703093_ProductService
+  + getCustomerService() : K2703093_CustomerService
+  + getOrderService() : K2703093_OrderService
+  + getBillingService() : K2703093_BillingService
+  + getAuthenticationService() : K2703093_AuthenticationService
+  + getEmailOutbox() : K2703093_EmailOutbox
+  + getNotifications(c : K2703093_Customer) : List<K2703093_Notification>
   + shutdown() : void
 }
 
-class E314115_ProductService {
-  - productsById : HashMap<String, E314115_Product>
+class K2703093_ProductService {
+  - productsById : HashMap<String, K2703093_Product>
   - openOrderChecker : Predicate<String>
-  + addProduct(id, name, category, price, qty, status) : E314115_Product
+  + addProduct(id, name, category, price, qty, status) : K2703093_Product
   + updateProduct(id, name, category, price) : void
   + updateStock(id, qty, status) : void
   + removeProduct(id : String) : void
-  + getInventoryByCategory() : Map<E314115_Category, List<E314115_Product>>
-  + browseByCategory(c : E314115_Category) : List<E314115_Product>
-  + search(query : String, c : E314115_Category) : List<E314115_Product>
-  + findProduct(id : String) : Optional<E314115_Product>
+  + getInventoryByCategory() : Map<K2703093_Category, List<K2703093_Product>>
+  + browseByCategory(c : K2703093_Category) : List<K2703093_Product>
+  + search(query : String, c : K2703093_Category) : List<K2703093_Product>
+  + findProduct(id : String) : Optional<K2703093_Product>
 }
 
-class E314115_CustomerService {
-  - customersByNic : HashMap<String, E314115_Customer>
-  + register(nic, name, phone, address, email, pw, confirm) : E314115_Customer
-  + login(nic : String, password : String) : E314115_Customer
+class K2703093_CustomerService {
+  - customersByNic : HashMap<String, K2703093_Customer>
+  + register(nic, name, phone, address, email, pw, confirm) : K2703093_Customer
+  + login(nic : String, password : String) : K2703093_Customer
   + updateDetails(c, name, phone, address, email) : void
   + changePassword(c, current, new, confirm) : void
-  + findCustomer(nic : String) : Optional<E314115_Customer>
+  + findCustomer(nic : String) : Optional<K2703093_Customer>
 }
 
-class E314115_OrderService {
-  - ordersById : LinkedHashMap<String, E314115_Order>
-  - standardObservers : List<E314115_OrderObserver>
-  + newOrderBuilder(c : E314115_Customer) : E314115_OrderBuilder
-  + placeOrder(b : E314115_OrderBuilder) : E314115_Order
-  + advanceOrder(orderId : String) : E314115_Order
-  + cancelOrder(orderId : String, c : E314115_Customer) : E314115_Order
-  + cancelOrderAsAdministrator(orderId : String) : E314115_Order
-  + getOrderHistory(c : E314115_Customer) : List<E314115_Order>
-  + getAllOrders(filter : E314115_OrderStatus) : List<E314115_Order>
+class K2703093_OrderService {
+  - ordersById : LinkedHashMap<String, K2703093_Order>
+  - standardObservers : List<K2703093_OrderObserver>
+  + newOrderBuilder(c : K2703093_Customer) : K2703093_OrderBuilder
+  + placeOrder(b : K2703093_OrderBuilder) : K2703093_Order
+  + advanceOrder(orderId : String) : K2703093_Order
+  + cancelOrder(orderId : String, c : K2703093_Customer) : K2703093_Order
+  + cancelOrderAsAdministrator(orderId : String) : K2703093_Order
+  + getOrderHistory(c : K2703093_Customer) : List<K2703093_Order>
+  + getAllOrders(filter : K2703093_OrderStatus) : List<K2703093_Order>
   + isProductInOpenOrder(productId : String) : boolean
 }
 
-class E314115_BillingService
-class E314115_AuthenticationService {
-  + login(username : String, password : String) : E314115_Administrator
+class K2703093_BillingService
+class K2703093_AuthenticationService {
+  + login(username : String, password : String) : K2703093_Administrator
   + createDefaultAdministratorIfMissing() : void
 }
-class E314115_EmailOutbox {
-  - messages : ArrayDeque<E314115_EmailMessage>
-  + send(m : E314115_EmailMessage) : void
-  + getMessages() : List<E314115_EmailMessage>
+class K2703093_EmailOutbox {
+  - messages : ArrayDeque<K2703093_EmailMessage>
+  + send(m : K2703093_EmailMessage) : void
+  + getMessages() : List<K2703093_EmailMessage>
 }
 
-interface "E314115_Repository<T, ID>" as E314115_Repository {
+interface "K2703093_Repository<T, ID>" as K2703093_Repository {
   + findById(id : ID) : Optional<T>
   + findAll() : List<T>
   + save(item : T) : void
   + delete(id : ID) : void
 }
-class E314115_ProductRepository
-class E314115_CustomerRepository
-class E314115_AdministratorRepository
-class E314115_OrderRepository {
-  + updateStatus(order : E314115_Order) : void
+class K2703093_ProductRepository
+class K2703093_CustomerRepository
+class K2703093_AdministratorRepository
+class K2703093_OrderRepository {
+  + updateStatus(order : K2703093_Order) : void
   + nextOrderId() : String
 }
-class E314115_NotificationRepository {
-  + save(n : E314115_Notification) : void
-  + findByCustomer(nic : String) : List<E314115_Notification>
+class K2703093_NotificationRepository {
+  + save(n : K2703093_Notification) : void
+  + findByCustomer(nic : String) : List<K2703093_Notification>
 }
-class E314115_DatabaseManager <<Singleton>> {
-  - {static} instance : E314115_DatabaseManager
+class K2703093_DatabaseManager <<Singleton>> {
+  - {static} instance : K2703093_DatabaseManager
   - connection : Connection
-  + {static} getInstance() : E314115_DatabaseManager
-  + {static} initialise(url : String) : E314115_DatabaseManager
+  + {static} getInstance() : K2703093_DatabaseManager
+  + {static} initialise(url : String) : K2703093_DatabaseManager
   + getConnection() : Connection
   + close() : void
 }
 
-E314115_AppContext *-- "1" E314115_ProductService
-E314115_AppContext *-- "1" E314115_CustomerService
-E314115_AppContext *-- "1" E314115_OrderService
-E314115_AppContext *-- "1" E314115_BillingService
-E314115_AppContext *-- "1" E314115_AuthenticationService
-E314115_AppContext *-- "1" E314115_EmailOutbox
+K2703093_AppContext *-- "1" K2703093_ProductService
+K2703093_AppContext *-- "1" K2703093_CustomerService
+K2703093_AppContext *-- "1" K2703093_OrderService
+K2703093_AppContext *-- "1" K2703093_BillingService
+K2703093_AppContext *-- "1" K2703093_AuthenticationService
+K2703093_AppContext *-- "1" K2703093_EmailOutbox
 
-E314115_OrderService --> "1" E314115_ProductService : updates stock
-E314115_OrderService --> "1" E314115_OrderRepository
-E314115_ProductService --> "1" E314115_ProductRepository
-E314115_CustomerService --> "1" E314115_CustomerRepository
-E314115_AuthenticationService --> "1" E314115_AdministratorRepository
+K2703093_OrderService --> "1" K2703093_ProductService : updates stock
+K2703093_OrderService --> "1" K2703093_OrderRepository
+K2703093_ProductService --> "1" K2703093_ProductRepository
+K2703093_CustomerService --> "1" K2703093_CustomerRepository
+K2703093_AuthenticationService --> "1" K2703093_AdministratorRepository
 
-E314115_Repository <|.. E314115_ProductRepository
-E314115_Repository <|.. E314115_CustomerRepository
-E314115_Repository <|.. E314115_AdministratorRepository
-E314115_Repository <|.. E314115_OrderRepository
+K2703093_Repository <|.. K2703093_ProductRepository
+K2703093_Repository <|.. K2703093_CustomerRepository
+K2703093_Repository <|.. K2703093_AdministratorRepository
+K2703093_Repository <|.. K2703093_OrderRepository
 
-E314115_ProductRepository --> E314115_DatabaseManager
-E314115_CustomerRepository --> E314115_DatabaseManager
-E314115_AdministratorRepository --> E314115_DatabaseManager
-E314115_OrderRepository --> E314115_DatabaseManager
-E314115_NotificationRepository --> E314115_DatabaseManager
+K2703093_ProductRepository --> K2703093_DatabaseManager
+K2703093_CustomerRepository --> K2703093_DatabaseManager
+K2703093_AdministratorRepository --> K2703093_DatabaseManager
+K2703093_OrderRepository --> K2703093_DatabaseManager
+K2703093_NotificationRepository --> K2703093_DatabaseManager
 @enduml

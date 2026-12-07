@@ -1,7 +1,7 @@
 # FreshMart Grocery Delivery System
 
 CI6115 Programming III – Patterns and Algorithms, Coursework 2.
-Student: Minindu Alwis (E314115). Every class name is prefixed with `E314115_`.
+Student: Minindu Alwis (K2703093). Every class name is prefixed with `K2703093_`.
 
 A JavaFX desktop application for an online grocery delivery company. Customers register, browse and search
 products, place delivery orders, follow their orders and view invoices. Administrators manage products, stock
@@ -23,7 +23,7 @@ Java 21, JavaFX 21.0.5, SQLite (sqlite-jdbc 3.46.1.3), JUnit 5.11.3, Maven.
 
 ## How to run
 
-- IntelliJ IDEA: File > Open > `pom.xml`, then run `com.freshmart.ui.E314115_Launcher`.
+- IntelliJ IDEA: File > Open > `pom.xml`, then run `com.freshmart.ui.K2703093_Launcher`.
 - Terminal: `mvn javafx:run` starts the program, `mvn test` runs the 70 JUnit tests.
 
 Demo accounts (created on first run): administrator `admin` / `admin123`, customer NIC `200012345678` / `customer123`.

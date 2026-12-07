@@ -20,7 +20,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <javafx.version>21.0.5</javafx.version>
         <junit.version>5.11.3</junit.version>
-        <main.class>com.freshmart.ui.E314115_Launcher</main.class>
+        <main.class>com.freshmart.ui.K2703093_Launcher</main.class>
     </properties>
 
     <dependencies>
